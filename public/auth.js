@@ -1,6 +1,6 @@
 // Optional sign-in with Google or Microsoft. Client-side only: we read name + email from the ID token
 // and keep them in memory. No session, no cookie, nothing stored (GDD §9). Buttons appear only when
-// the server has a client ID for that provider (GET /config).
+// the server has a client ID for that provider (GET /config). Returns the config, so the app can read the rest of it.
 import { decodeB64url } from './spec.js';
 
 const load = (src) => new Promise((ok, err) => {
@@ -14,7 +14,7 @@ const $ = (id) => document.getElementById(id);
 export async function initAuth(onChange) {
   let cfg = {};
   try { cfg = await (await fetch('config')).json(); } catch { /* static hosting: no sign-in */ }
-  if (!cfg.googleClientId && !cfg.msClientId) return;
+  if (!cfg.googleClientId && !cfg.msClientId) return cfg;
   $('signin').hidden = false;
   $('signout').onclick = () => onChange(null);
 
@@ -46,4 +46,5 @@ export async function initAuth(onChange) {
       } catch { /* popup closed or blocked: stay signed out */ }
     };
   }
+  return cfg;
 }

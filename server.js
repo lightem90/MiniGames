@@ -109,8 +109,8 @@ export function createServer(opts = {}) {
         return send(200, spec ? sharePage(html, spec, origin(req), s) : html, 'text/html');
       }
       if (req.method === 'GET' && url.pathname === '/config') {
-        // OAuth client IDs are public by design; the secrets stay with Google/Microsoft.
-        return send(200, { googleClientId: process.env.GOOGLE_CLIENT_ID || '', msClientId: process.env.MS_CLIENT_ID || '' });
+        // OAuth client IDs are public by design; the secrets stay with Google/Microsoft. paypalMe is the public tip-jar username.
+        return send(200, { googleClientId: process.env.GOOGLE_CLIENT_ID || '', msClientId: process.env.MS_CLIENT_ID || '', paypalMe: process.env.PAYPAL_ME || '' });
       }
       if (req.method === 'GET') {
         const file = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);

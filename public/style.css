@@ -61,6 +61,14 @@ canvas {
 #endmsg { font-size: 1.2rem; font-weight: 700; margin: 4px 0; }
 #endscore { font-size: 1.6rem; font-weight: 700; margin: 0 0 6px; color: #a66cff; }
 #end .row { justify-content: center; }
+/* share bar: link-buttons in each app's colour */
+#sharebar { gap: 6px; margin-top: 4px; }
+.sh { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 14px; margin: 0; border-radius: 14px; font: 700 0.95rem Fredoka, system-ui, sans-serif; text-decoration: none; color: #fff; background: #7444d6; box-shadow: 0 3px 0 rgba(0, 0, 0, 0.2); }
+#sh-whatsapp { background: #25d366; color: #0b3d1f; }
+#sh-telegram { background: #2aabee; }
+#sh-linkedin { background: #0a66c2; }
+#sh-email { background: #5b8cff; }
+.tip { margin: 10px 0 0; }
 
 .muted { opacity: 0.7; }
 .small { font-size: 0.8rem; }

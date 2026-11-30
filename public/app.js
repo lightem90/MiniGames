@@ -18,6 +18,7 @@ import * as click from './click.js';
 import * as trap from './trap.js';
 import * as breathe from './breathe.js';
 import { pickNews } from './news.js';
+import { shareLinks, tipUrl } from './sharelinks.js';
 
 const GAMES = { sink, whack, dodge, drive, defend, merge, blast, helix, hop, click, trap };
 
@@ -176,6 +177,7 @@ function play() {
       $('calm').textContent = spec.messages.calm;
       $('calm').hidden = !spec.messages.calm;
       showNews();
+      fillShare(r.score);
       $('end').hidden = false;
     },
   });
@@ -191,13 +193,26 @@ $('breathe').onclick = () => {
 };
 $('remix').onclick = () => { destroy(); pageColours(null); history.replaceState(null, '', new URL('.', location.href).pathname); $('play').hidden = true; $('setup').hidden = false; };
 $('make').onclick = (e) => { e.preventDefault(); $('remix').click(); };
+// /g?s=... so chat apps can show a preview card (they never see #fragments); still no images in the link
+const shareUrl = () => new URL(`g?s=${encodeSpec(spec)}`, location.href).href;
+const countShare = () => navigator.sendBeacon?.('event', JSON.stringify({ type: 'share' })); // counts shares for the K-factor, nothing else
 $('share').onclick = async () => {
-  // /g?s=... so chat apps can show a preview card (they never see #fragments); still no images in the link
-  const url = new URL(`g?s=${encodeSpec(spec)}`, location.href).href;
-  navigator.sendBeacon?.('event', JSON.stringify({ type: 'share' })); // counts shares for the K-factor, nothing else
+  const url = shareUrl();
+  countShare();
   try { await navigator.clipboard.writeText(url); $('share').textContent = t('copied'); }
   catch { prompt(t('copyPrompt'), url); }
 };
+// Share buttons with a ready-made message (score, title, link), refreshed at the end of every round.
+function fillShare(score) {
+  const url = shareUrl();
+  const message = t('share.msg', { n: score, title: spec.title, url });
+  const subject = t('share.subject', { title: spec.title });
+  const links = shareLinks(url, message, subject);
+  for (const [k, href] of Object.entries(links)) { $(`sh-${k}`).href = href; $(`sh-${k}`).onclick = countShare; }
+  $('share').textContent = t('share');
+  $('sh-native').hidden = !navigator.share; // phones: the system sheet (WhatsApp, Messages, Slack...)
+  $('sh-native').onclick = () => navigator.share({ title: spec.title, text: message.replace(url, '').trim(), url }).then(countShare, () => {});
+}
 // shortcut: placeholder address, set the real one before launch (GDD §9)
 $('report').href = `mailto:report@meetingbreak.example?subject=${encodeURIComponent(t('report.subject'))}`;
 
@@ -226,6 +241,11 @@ initAuth((user) => {
   $('who').textContent = user ? t('signedIn', { name: user.name }) : '';
   $('signout').hidden = !user;
   $('signin').hidden = !!user;
+}).then((cfg) => { // tip jar: shown only when the server has PAYPAL_ME
+  const tip = tipUrl(cfg.paypalMe);
+  if (!tip) return;
+  for (const a of document.querySelectorAll('.tiplink')) a.href = tip;
+  for (const p of document.querySelectorAll('.tip')) p.hidden = false;
 });
 
 // A shared game arrives as /g?s=... or, from older links, #s=...

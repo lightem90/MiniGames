@@ -84,9 +84,9 @@ test('POST /spec returns a valid spec', async () => {
   assert.ok(TEMPLATES.includes(j.spec.template));
 });
 
-test('GET /config exposes only the OAuth client IDs (empty when unset)', async () => {
+test('GET /config exposes only the OAuth client IDs and the tip-jar name (empty when unset)', async () => {
   const j = await (await fetch(base + '/config')).json();
-  assert.deepEqual(Object.keys(j).sort(), ['googleClientId', 'msClientId']);
+  assert.deepEqual(Object.keys(j).sort(), ['googleClientId', 'msClientId', 'paypalMe']);
 });
 
 test('POST /spec rejects bad JSON and oversized bodies', async () => {

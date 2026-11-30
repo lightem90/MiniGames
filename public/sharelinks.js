@@ -1,15 +1,12 @@
 // Share buttons and tip jar: pure URL builders, DOM-free so they are tested (test/sharelinks.test.js).
-// The text is ready to send; WhatsApp and Telegram then show the /g preview card under it.
+// The text is ready to send; WhatsApp then shows the /g preview card under it.
 
 const enc = encodeURIComponent;
 
-// { whatsapp, telegram, linkedin, email } for one game link and its message (the message already ends with the link).
-export function shareLinks(url, message, subject) {
+// { whatsapp, email } for one game link and its message (the message already ends with the link).
+export function shareLinks(message, subject) {
   return {
     whatsapp: `https://wa.me/?text=${enc(message)}`,
-    // Telegram puts the url first and the text under it, so the text goes without the url
-    telegram: `https://t.me/share/url?url=${enc(url)}&text=${enc(message.replace(url, '').trim())}`,
-    linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${enc(url)}`, // LinkedIn takes only the url
     email: `mailto:?subject=${enc(subject)}&body=${enc(message)}`,
   };
 }

@@ -25,7 +25,7 @@ The build runs the unit tests and fails if one breaks. Without Docker: `npm inst
 
 **Copy link** gives `/g?s=<game>`. That page carries link-preview tags (title, description, a 1200×630 picture drawn by
 `og.js` at `/og.png`), so Slack, Teams, WhatsApp and LinkedIn show a real card. The picture has the title, emoji and names, never faces.
-The end screen also has WhatsApp, Telegram, LinkedIn and e-mail buttons (plus the phone's own share sheet) that send the link
+The end screen also has WhatsApp, e-mail and copy-link buttons (plus the share sheet on phones) that send the link
 with a ready-made message: score, title and "can you beat me?" (texts in `public/i18n.js`, `share.msg`; URLs built in `public/sharelinks.js`).
 Set `PUBLIC_URL` (e.g. `https://meetingbreak.example`) in production so preview URLs are absolute and correct behind a proxy.
 Old `#s=` links still open. Without `npm install` the server still runs; previews just have no picture.

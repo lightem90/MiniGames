@@ -207,10 +207,11 @@ function fillShare(score) {
   const url = shareUrl();
   const message = t('share.msg', { n: score, title: spec.title, url });
   const subject = t('share.subject', { title: spec.title });
-  const links = shareLinks(url, message, subject);
+  const links = shareLinks(message, subject);
   for (const [k, href] of Object.entries(links)) { $(`sh-${k}`).href = href; $(`sh-${k}`).onclick = countShare; }
   $('share').textContent = t('share');
-  $('sh-native').hidden = !navigator.share; // phones: the system sheet (WhatsApp, Messages, Slack...)
+  // phones only: the system sheet (Telegram, Slack, Messages...); on a desktop it duplicates the other buttons
+  $('sh-native').hidden = !navigator.share || !matchMedia('(pointer: coarse)').matches;
   $('sh-native').onclick = () => navigator.share({ title: spec.title, text: message.replace(url, '').trim(), url }).then(countShare, () => {});
 }
 // shortcut: placeholder address, set the real one before launch (GDD §9)

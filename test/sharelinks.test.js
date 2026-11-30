@@ -6,19 +6,12 @@ const url = 'https://meetingbreak.example/g?s=abc_-1';
 const msg = `I scored 120 on "Budget & co" 😂 Beat me: ${url}`;
 
 test('WhatsApp and e-mail carry the whole message, link included', () => {
-  const l = shareLinks(url, msg, 'Budget & co');
-  assert.equal(decodeURIComponent(new URL(l.whatsapp).searchParams.get('text')), msg);
+  const l = shareLinks(msg, 'Budget & co');
+  assert.deepEqual(Object.keys(l).sort(), ['email', 'whatsapp']);
+  assert.equal(new URL(l.whatsapp).searchParams.get('text'), msg);
   assert.ok(l.whatsapp.startsWith('https://wa.me/?text='));
   assert.ok(l.email.startsWith('mailto:?subject=Budget%20%26%20co&body='));
   assert.ok(decodeURIComponent(l.email).includes(url));
-});
-
-test('Telegram gets the link once, LinkedIn only the link', () => {
-  const l = shareLinks(url, msg, 's');
-  const tg = new URL(l.telegram).searchParams;
-  assert.equal(tg.get('url'), url);
-  assert.ok(!tg.get('text').includes(url));
-  assert.equal(new URL(l.linkedin).searchParams.get('url'), url);
 });
 
 test('tip link only for a plain PayPal.me username', () => {

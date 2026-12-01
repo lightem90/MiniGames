@@ -3,6 +3,8 @@
 export const STRINGS = {
   "en": {
     "tagline": "Paste your meeting invite (or just describe it), add your colleagues' faces, get a 60-second game about it.",
+    "beta": "beta",
+    "beta.note": "Early release: some games may still have rough edges. Thanks for trying it!",
     "text.label": "📋 Paste your meeting invitation here",
     "text.hint": "Copy it from Teams, Outlook or Google Calendar, or just describe the meeting in a few words.",
     "text.placeholder": "Paste the invitation: title, time and attendees...\n\nor describe it: Budget review, 14 people, Marco talks too much",
@@ -119,6 +121,8 @@ export const STRINGS = {
   },
   "it": {
     "tagline": "Incolla l'invito della riunione (o descrivila), aggiungi le facce dei colleghi e ottieni un gioco di 60 secondi su misura.",
+    "beta": "beta",
+    "beta.note": "Versione iniziale: qualche gioco può avere ancora delle imperfezioni. Grazie per provarlo!",
     "text.label": "📋 Incolla qui l'invito della riunione",
     "text.hint": "Copialo da Teams, Outlook o Google Calendar, oppure descrivi la riunione in poche parole.",
     "text.placeholder": "Incolla l'invito: titolo, orario e partecipanti...\n\noppure descrivila: Revisione budget, 14 persone, Marco parla troppo",

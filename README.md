@@ -6,6 +6,9 @@ Eleven templates, switchable with one tap in the game: `sink` (flick them into t
 `dodge` (drag your avatar, dodge the follow-ups), `drive` (steer with WASD or drag, dodge them on the road), `defend` (place turrets, stop the march), `merge` (drop and merge, Suika-style),
 `blast` (drag blocks onto a grid, clear lines), `helix` (slide the rings, fall through the gaps), `hop` (tap to cross the roads),
 `click` (tap the mute button as fast as you can), `trap` (block hex cells, corner the escapee). Uploaded faces become the actors.
+After a round, the end screen has two calm extras: **Breathe** (a slow breathing ring) and **Satisfying** (little physics scenes where things bump into
+each other and one slider changes one physical property: a glass wall softens into a curtain, steel balls turn to clay, a magnet flips from pull to push).
+Scenes live in `public/satisfylogic.js` (one `build` / `apply` / `launch` entry each) and are drawn in `public/satisfy.js`.
 "How it works" on the first screen (or `?` next to Pause) runs a guided tour of every control, including each game's rules (`public/tour.js`).
 
 English and Italian: the page follows the browser language, and the LLM writes the game texts in it too. All UI strings are in `public/i18n.js`.

@@ -17,6 +17,7 @@ import * as hop from './hop.js';
 import * as click from './click.js';
 import * as trap from './trap.js';
 import * as breathe from './breathe.js';
+import * as satisfy from './satisfy.js';
 import { pickNews } from './news.js';
 import { shareLinks, tipUrl } from './sharelinks.js';
 
@@ -167,6 +168,7 @@ function start(s) {
 
 function play() {
   $('end').hidden = true;
+  $('scene').hidden = true;
   $('pause').textContent = t('pause');
   game = GAMES[spec.template].init($('canvas'), {
     spec,
@@ -191,6 +193,25 @@ $('breathe').onclick = () => {
   $('pause').textContent = t('pause');
   game = breathe.init($('canvas'), { spec, images, onEnd: () => { $('end').hidden = false; } });
 };
+// Satisfying scenes in place of the end screen. The slider changes one physical property of the scene on show;
+// a tap on the canvas replays it; Back (or any game button) leaves, and the end panel comes back.
+function showScene() { // the label, the two ends of the slider and its position follow the scene
+  const { scene, value } = game.state;
+  $('scene-label').textContent = t(`satisfy.${scene}`);
+  $('scene-lo').textContent = t(`satisfy.${scene}.lo`);
+  $('scene-hi').textContent = t(`satisfy.${scene}.hi`);
+  $('scene-value').value = value * 100;
+}
+$('satisfy').onclick = () => {
+  $('end').hidden = true;
+  $('scene').hidden = false;
+  $('pause').textContent = t('pause');
+  game = satisfy.init($('canvas'), { spec, images, onEnd: () => { $('scene').hidden = true; $('end').hidden = false; } });
+  showScene();
+};
+$('scene-value').oninput = (e) => game.set(e.target.value / 100);
+$('scene-next').onclick = () => { game.next(); showScene(); };
+$('scene-back').onclick = () => game.stop();
 $('remix').onclick = () => { destroy(); pageColours(null); history.replaceState(null, '', new URL('.', location.href).pathname); $('play').hidden = true; $('setup').hidden = false; };
 $('make').onclick = (e) => { e.preventDefault(); $('remix').click(); };
 // /g?s=... so chat apps can show a preview card (they never see #fragments); still no images in the link

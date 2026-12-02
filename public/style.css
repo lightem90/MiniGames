@@ -60,6 +60,12 @@ canvas {
 #calm { margin: 0 0 4px; }
 #news { margin: 0 0 8px; }
 #breathe { background: #19c3e6; color: #fff; box-shadow: 0 4px 0 #0e8fa9; }
+#satisfy { background: #a66cff; color: #fff; box-shadow: 0 4px 0 #7444d6; }
+/* satisfying scenes: one slider between its two ends, then Next scene / Back */
+#scene { background: var(--soft); border-radius: 18px; padding: 10px 14px; margin-top: 10px; text-align: center; }
+#scene .row { justify-content: center; }
+#scene-label { font-weight: 700; }
+#scene-value { flex: 1; min-width: 0; min-height: 44px; margin: 0 10px; accent-color: #a66cff; cursor: pointer; }
 #text-label { display: block; font-weight: 700; font-size: 1.15rem; margin: 6px 0 0; }
 #text-hint { display: block; margin: 0 0 6px; }
 #endmsg { font-size: 1.2rem; font-weight: 700; margin: 4px 0; }
